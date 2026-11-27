@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>安視優 O1D Immersion 提案</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one calm reading column; storyboards break out wider as rows of phone-shaped frames,
+   the lens circle (thin tapered ring) is the only recurring ornament. */
+:root{
+  --bg:#f4f8f8; --surface:#ffffff; --ink:#10282c; --muted:#5d7276; --line:#d5e2e3;
+  --teal:#1fa5ae; --deep:#0e7c86; --cobalt:#2348c8; --chip:#e3f3f4;
+  --display:"Jost","Noto Sans TC",system-ui,sans-serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1a1c; --surface:#11262a; --ink:#e4f1f2; --muted:#93acb0; --line:#22393d;
+  --teal:#3cc4cc; --deep:#5fd3da; --cobalt:#7d95ff; --chip:#163338; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1a1c; --surface:#11262a; --ink:#e4f1f2; --muted:#93acb0; --line:#22393d;
+  --teal:#3cc4cc; --deep:#5fd3da; --cobalt:#7d95ff; --chip:#163338; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding-block:40px 80px;display:flex;flex-direction:column;gap:72px}
+.read{max-width:680px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:clamp(28px,5vw,44px);font-weight:700}
+h2{font-size:clamp(22px,3.2vw,30px);font-weight:700;display:flex;align-items:center;gap:12px}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--display);font-weight:500;letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:var(--deep)}
+.muted{color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.ring{width:22px;height:22px;flex:none;border-radius:50%;
+  background:conic-gradient(from 300deg,var(--teal) 0 18%,transparent 26% 44%,var(--teal) 52% 68%,transparent 76%);
+  -webkit-mask:radial-gradient(circle,transparent 8.5px,#000 9px,#000 11px,transparent 11.5px);mask:radial-gradient(circle,transparent 8.5px,#000 9px,#000 11px,transparent 11.5px)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;max-width:680px}
+.hero .shots{display:flex;gap:12px;justify-content:center}
+.hero .shots img{width:31%;border-radius:14px;box-shadow:0 12px 30px rgba(10,60,66,.18)}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--chip);color:var(--deep);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:500}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--deep);color:#fff;text-decoration:none;
+  border-radius:999px;padding:12px 22px;font-weight:700;letter-spacing:.06em;align-self:flex-start}
+.cta:focus-visible,a:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.cta svg{display:block}
+/* storyboard */
+.board{display:flex;flex-direction:column;gap:20px}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.frame{display:flex;flex-direction:column;gap:10px;min-width:0}
+.frame img{width:100%;aspect-ratio:1/2;object-fit:cover;border-radius:16px;background:var(--chip)}
+.frame .pct{font-family:var(--display);font-variant-numeric:tabular-nums;font-size:13px;color:var(--deep);letter-spacing:.08em}
+.frame p{font-size:14.5px;color:var(--muted)}
+/* scroll timeline */
+.timeline{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.bar{display:grid;grid-template-columns:50fr 30fr 20fr;border-radius:8px;overflow:hidden;font-size:13px;font-weight:700;color:#fff}
+.bar span{padding:10px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar span:nth-child(1){background:var(--cobalt)} .bar span:nth-child(2){background:var(--teal)} .bar span:nth-child(3){background:var(--deep)}
+.ticks{position:relative;height:18px;font-family:var(--display);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;top:0}
+.legend{display:none;margin:0;padding:0;list-style:none;font-size:13.5px;flex-direction:column;gap:6px}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;flex:none}
+/* character + location */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.grid4 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid2 img{width:100%;border-radius:12px}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+figcaption{font-size:13px;color:var(--muted)}
+.spec{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 16px;font-size:15px}
+.spec dt{color:var(--muted)} .spec dd{margin:0}
+.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.loc img{width:100%;border-radius:10px;aspect-ratio:2/3;object-fit:cover}
+ul.clean{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.note{font-size:13px;color:var(--muted)}
+@media (max-width:760px){
+  .wrap{gap:56px;padding-block:28px 64px}
+  .hero{grid-template-columns:1fr}
+  /* phone: all three frames side by side, small, no sideways scrolling */
+  .frames{gap:8px}
+  .frame{gap:6px}
+  .frame img{border-radius:10px}
+  .frame .pct{font-size:11px;letter-spacing:.04em}
+  .frame p{font-size:12.5px;line-height:1.6}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2,.loc{grid-template-columns:1fr}
+  .loc{padding:14px}
+  .loc img{aspect-ratio:4/5}
+  .spec{grid-template-columns:5em minmax(0,1fr);font-size:14.5px}
+  /* timeline: colours only in the bar, words move to a legend below */
+  .bar span{font-size:0;padding:7px 0}
+  .legend{display:flex}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="stack">
+      <div class="eyebrow">ACUVUE OASYS 1-Day · Immersion 文中</div>
+      <h1>一片鏡片，框住自在的她</h1>
+      <p class="muted">兩支 5 秒 Immersion 提案：熱舞、匹克球。觀眾往下捲，畫面跟著播放；鏡片圈從開場一路收到她臉上，解鎖「全天舒適自信的秘密」，最後落在商品上。</p>
+      <div class="meta"><span class="chip">版位 Immersion 文中 640×1280</span><span class="chip">捲動播放・無聲</span><span class="chip">2 支 × 5 秒</span></div>
+      <a class="cta" href="../play/" target="_blank" rel="noopener">用手機捲捲看
+        <svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M3 2 L9 8 L3 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    
+  </header>
+
+  <section class="stack read">
+    <h2><span class="ring"></span>概念</h2>
+    <p>客戶要的「隱形眼鏡外框」就是這支廣告的主角。開場時，它是 ACUVUE 社群素材上那條白色大圓弧；她自信地表演三秒後，圓圈一邊轉一邊收緊，剛好框住她的臉，像對焦一樣：圈內清楚，圈外柔焦並泛起稜鏡光斑。第一格就放上「往下滑解鎖」的玻璃膠囊和柔焦的「全天舒適自信的秘密」，觀眾一開始就知道要往下滑；手指一動，膠囊就開始填滿，字也慢慢對焦變清楚。填滿時膠囊轉成品牌青綠、出現打勾，外圈擴散一圈，「解鎖成功」一路留到包裝盒完全出現才淡出。解鎖後，同一個圓變成一片真正的隱形眼鏡，墊在 O1D 商品後面。</p>
+    <p>從第一格到最後一格，畫面上只有一個圓，位置不動、大小在變。觀眾的手指就是對焦環。</p>
+  </section>
+
+  <section class="board">
+    <h2><span class="ring"></span>捲動節奏</h2>
+    <div class="timeline">
+      <div class="bar"><span>她的表演（約 3 秒）</span><span>往下滑解鎖</span><span>商品 end cut</span></div>
+      <div class="ticks"><span style="left:0">0%</span><span style="left:50%">50%</span><span style="left:80%">80%</span><span style="right:0">100%</span></div>
+      <ul class="legend">
+        <li><i style="background:var(--cobalt)"></i>0–50%｜她的表演（約 3 秒）</li>
+        <li><i style="background:var(--teal)"></i>50–80%｜往下滑解鎖（膠囊從第一格就在，這段填滿）</li>
+        <li><i style="background:var(--deep)"></i>80–100%｜商品 end cut</li>
+      </ul>
+      <p class="note">百分比是觀眾捲過廣告窗的進度。解鎖段刻意拉長（佔 30% 捲動距離），讓「滑」本身成為一個動作；結尾停格在最後一格。序列圖每支 60 格（5 秒 × 每秒 12 格）。</p>
+    </div>
+  </section>
+
+  <section class="board">
+    <h2><span class="ring"></span>A｜熱舞</h2>
+    <div class="frames">
+      <div class="frame"><img src="img/A1.jpg" alt="熱舞情境"><span class="pct">0–50%</span><p>鏡牆前和兩位朋友一起跳，她在正中間。大圓跟著拍子彈兩下、慢慢縮小；「往下滑解鎖」與標語從這一格就出現。</p></div>
+      <div class="frame"><img src="img/A2.jpg" alt="熱舞解鎖"><span class="pct">50–80%</span><p>最後一拍她指向鏡頭，圓圈快速旋轉收到臉上；膠囊填滿變成「解鎖成功」，字對焦變清楚。</p></div>
+      <div class="frame"><img src="img/A3.jpg" alt="熱舞結尾"><span class="pct">80–100%</span><p>同一個圓變成隱形眼鏡，托住商品；歐舒適® 全天舒適、陪伴你每個時刻、立即了解。</p></div>
+    </div>
+  </section>
+
+  <section class="board">
+    <h2><span class="ring"></span>B｜匹克球</h2>
+    <div class="frames">
+      <div class="frame"><img src="img/B1.jpg" alt="匹克球情境"><span class="pct">0–50%</span><p>晴天球場，鏡頭站在對手這一側，她隔著網子把球回過來，俐落又輕鬆。</p></div>
+      <div class="frame"><img src="img/B2.jpg" alt="匹克球解鎖"><span class="pct">50–80%</span><p>雙打得分，她用空著的左手和右邊的隊友擊掌；圓圈收攏把兩人圈在中間，她直視鏡頭，圈外柔焦。</p></div>
+      <div class="frame"><img src="img/B3.jpg" alt="匹克球結尾"><span class="pct">80–100%</span><p>與熱舞共用結尾：鏡片托商品，稜鏡光斑持續閃爍。</p></div>
+    </div>
+  </section>
+
+  <section class="stack">
+    <h2><span class="ring"></span>角色設計</h2>
+    <div class="grid4">
+      <figure><img src="img/face_front.jpg" alt="正面"><figcaption>正面（基準）</figcaption></figure>
+      <figure><img src="img/face_smile.jpg" alt="笑"><figcaption>笑</figcaption></figure>
+      <figure><img src="img/face_34.jpg" alt="四分之三側"><figcaption>四分之三側</figcaption></figure>
+      <figure><img src="img/face_profile.jpg" alt="正側面"><figcaption>正側面</figcaption></figure>
+    </div>
+    <div class="grid2">
+      <figure><img src="img/body_dance.jpg" alt="熱舞服裝正背面"><figcaption>熱舞：鈷藍短版 T、黑色寬褲、白球鞋</figcaption></figure>
+      <figure><img src="img/body_pickle.jpg" alt="匹克球服裝正背面"><figcaption>匹克球：白遮陽帽、鈷藍運動 T、白短裙、白球鞋</figcaption></figure>
+    </div>
+    <dl class="spec read">
+      <dt>人物</dt><dd>27 歲台灣都會女性，兩支同一位</dd>
+      <dt>臉</dt><dd>自然素顏感，看得到皮膚紋理，淡妝，不戴眼鏡</dd>
+      <dt>髮型</dt><dd>及肩黑髮，自然直，無瀏海</dd>
+      <dt>個性</dt><dd>主動、自在、有自信：自己進場，最後直視鏡頭微笑</dd>
+      <dt>品牌色</dt><dd>上衣都是鈷藍，和 ACUVUE 青綠互補</dd>
+      <dt>表演限制</dt><dd>不揉眼、不碰眼睛；避免眼睛大特寫，半身以上</dd>
+    </dl>
+  </section>
+
+  <section class="stack">
+    <h2><span class="ring"></span>場景設定</h2>
+    <div class="loc">
+      <img src="img/loc_dance.jpg" alt="舞蹈教室空景">
+      <div class="stack">
+        <h3>舞蹈排練教室</h3>
+        <dl class="spec">
+          <dt>錨點物件</dt><dd>整面鏡牆、淺色木地板、芭蕾扶桿</dd>
+          <dt>光</dt><dd>側窗自然光，天花板成排圓燈，偏冷中性色</dd>
+          <dt>人</dt><dd>她在正中間，兩位台灣女生朋友在兩側後方</dd>
+          <dt>構圖</dt><dd>頭頂在上方三分之一，上方留給 ACUVUE 字標</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="loc">
+      <img src="img/loc_pickle.jpg" alt="匹克球場空景">
+      <div class="stack">
+        <h3>都市頂樓匹克球場</h3>
+        <dl class="spec">
+          <dt>錨點物件</dt><dd>頂樓全新藍色場地、白線、可移動球網、金屬板牆與植栽</dd>
+          <dt>光</dt><dd>傍晚前的斜射陽光，藍天白雲，四周是一般玻璃辦公大樓（刻意不放地標）</dd>
+          <dt>人</dt><dd>先是她隔網回球，接著和雙打隊友擊掌慶祝</dd>
+          <dt>構圖</dt><dd>上方四分之一留天空與樹；球拍形狀必須正常</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack read">
+    <h2><span class="ring"></span>製作方式</h2>
+    <ul class="clean">
+      <li>人物畫面以 AI 影片生成，同一位主角、同一組角色卡</li>
+      <li>鏡片圈、光斑、字卡、解鎖膠囊做成獨立圖層，以 Immersion 分層序列圖交付，各層設定出現與消失的捲動百分比</li>
+      <li>重要文字與按鈕放在可視區 640×1193 內，底部 75px 為介面遮擋區；左側中段避開關閉鈕</li>
+      <li>標準字與商品圖目前取自安視優官網，正式製作前請客戶確認授權與最新版本</li>
+    </ul>
+  </section>
+
+  <section class="stack read">
+    <h2><span class="ring"></span>待確認</h2>
+    <ul class="clean">
+      <li>版位確認為 Immersion 文中（640×1280）</li>
+      <li>文案定稿：「全天舒適自信的秘密」「歐舒適® 全天舒適」「陪伴你每個時刻」，以及是否加入 #BeFreeBeYou</li>
+      <li>法規警語與廣告字號</li>
+      <li>標準字原始檔與商品圖授權；是否加入中文「安視優®歐舒適®」</li>
+      <li>主角形象與兩支是否共用同一位</li>
+    </ul>
+    <p class="note">本頁畫面為提案示意，人物與場景以 AI 生成，非正式上線素材。</p>
+  </section>
+
+</div>
+</html>

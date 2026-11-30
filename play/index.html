@@ -9,7 +9,9 @@
   body { background:#111; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); }
   .phone { max-width:430px; margin:0 auto; background:var(--paper); min-height:100vh; }
   .bar { position:relative; z-index:20; background:#242426; border-bottom:1px solid #333; display:flex; gap:8px; padding:10px 16px; align-items:center; }
-  .bar b { font-size:13px; margin-right:auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  .bar { flex-wrap:wrap; row-gap:8px; }   /* 2026-11-30: title on its own row so the 4 buttons fit on a 375px phone */
+  .bar b { font-size:13px; flex:1 0 100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  .bar #cred { margin-left:auto; border-color:#F6E609; color:#F6E609; background:#33310f; }
   .bar button { border:1px solid rgba(31,165,174,.45); background:#1d3335; color:#7fd6dc; border-radius:16px; padding:5px 10px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; flex:none; }
   .bar button.on { background:var(--teal); color:#fff; border-color:var(--teal); }
   .article { padding:20px 16px; line-height:1.9; font-size:16px; }
@@ -39,7 +41,7 @@
 <div class="phone">
   <div class="bar"><b>Immersion 文中・試玩</b>
     <button data-k="dance" class="on">熱舞</button><button data-k="pickle">匹克球</button>
-    <button id="guide">安全區</button></div>
+    <button id="guide">安全區</button><button id="cred" type="button" title="打開 Cr.ED 版位測試連結（新分頁）">版位測試 ↗</button></div>
   
   <div style="background:#0E7C86;color:#fff;font-size:12px;padding:6px 16px;letter-spacing:1px">Ad2iction 內部提案試玩・示意用，非正式上線廣告</div>
   <div class="article">
@@ -116,6 +118,10 @@ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{K=b.dataset.k;lo
 $('swap').onclick=()=>{ K = K==='dance' ? 'pickle' : 'dance'; SMOOTH.jump=true; scrollTo({top:Math.max(0,$('track').offsetTop-80), behavior:'instant'}); load(); };
 $('guide').onclick=()=>{guide=!guide;$('guide').classList.toggle('on',guide);render();};
 $('guide').classList.add('on');
+// 2026-11-30: Cr.ED placement test links (saved test ads, not published); opens the one for the ad currently shown
+const CRED={ dance:'https://demo2.now-tracking.com/demo/prev.php?v=1795875900&id=abd17486-b108-4d1e-844f-3947e80541ef&ci=0&lt=1',
+             pickle:'https://demo2.now-tracking.com/demo/prev.php?v=1795875900&id=1e209ca5-80d2-41c1-8cc2-7e87477e309b&ci=0&lt=1' };
+$('cred').onclick=()=>window.open(CRED[K],'_blank','noopener');
 if(/debug/.test(location.search)) $('hud').style.display='';
 addEventListener('scroll',()=>requestAnimationFrame(render),{passive:true});
 addEventListener('resize',()=>{fit();render();});
